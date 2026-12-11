@@ -110,9 +110,8 @@ function annualChart(){
  footer=`<div class="annual-legend"><small>${labels[idx]} ${year} · Total retirement: ${exact(r.invest)} · Cash retirement: ${exact(r.deduct)}</small></div><p class="note">Select a reporting month to change this waterfall. Payroll-withheld and employer contributions are not deducted again.</p>`;
  }else{
  body=`<rect x="${x(idx)-23}" y="5" width="46" height="170" rx="4" fill="var(--accent)" opacity=".10"/>`+rows.map((r,i)=>{if(!r)return '';if(mode==='grouped')return [r.net,r.expenses,r.invest,r.free].map((v,j)=>rect(x(i)-19+j*10,8,0,v,j)).join('');return rect(x(i)-14,28,0,r.expenses,1)+rect(x(i)-14,28,r.expenses,r.expenses+r.deduct,2)+rect(x(i)-14,28,r.free<0?0:r.expenses+r.deduct,r.free<0?r.free:r.net,r.free<0?4:3)}).join('');
- if(mode==='stacked'){let path='',prev=false;rows.forEach((r,i)=>{if(!r){prev=false;return}path+=`${prev?'L':'M'}${x(i)},${y(r.net)} `;prev=true});body+=`<path d="${path}" fill="none" stroke="${chartColor('income')}" stroke-width="2.5"/>`+rows.map((r,i)=>r?`<circle cx="${x(i)}" cy="${y(r.net)}" r="3" fill="${chartColor('income')}"/>`:'').join('');}
  body+=labels.map((l,i)=>`<text x="${x(i)}" y="190" text-anchor="middle" fill="${i===idx?'var(--accent)':'var(--text)'}" font-size="11">${l}</text>`).join('')+rows.map((r,i)=>r?tip(r,i):'').join('');
- footer=mode==='grouped'?legend(names,colors):legend(['Income line','Expenses','Cash retirement','Remaining cash','Deficit'],[...colors,chartColor('deficit')])+'<p class="note">Stacks use only retirement deducted from net income. Hover for total retirement including payroll and employer contributions.</p>';
+ footer=mode==='grouped'?legend(names,colors):legend(['Expenses','Cash retirement','Remaining cash','Deficit'],[...colors.slice(1),chartColor('deficit')])+'<p class="note">Stacks use only retirement deducted from net income. Hover for total retirement including payroll and employer contributions.</p>';
  }
  return controls+`<svg class="chart" viewBox="0 0 680 205" role="img" aria-label="${mode} financial performance">${defs}${grid}${body}</svg>`+footer;
 }
